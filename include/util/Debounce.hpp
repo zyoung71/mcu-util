@@ -1,22 +1,22 @@
 #pragma once
 
-#include <pico/time.h>
+#include <platform/time.h>
 
 class Debounce
 {
 private:
-    absolute_time_t begin;
-    const absolute_time_t pause_us;
+    mcu_time_t begin;
+    const mcu_time_t pause_us;
 public:
     inline Debounce(uint32_t pause_ms)
-        : pause_us(pause_ms * 1000ULL), begin(to_us_since_boot(get_absolute_time())) {}
+        : pause_us(pause_ms * 1000ULL), begin(mcu_get_time_since_boot_us()) {}
 
     inline bool Allow()
     {
         if (pause_us == 0)
             return true;
             
-        absolute_time_t now = to_us_since_boot(get_absolute_time());
+        mcu_time_t now = mcu_get_time_since_boot_us();
         if (now - begin >= pause_us)
         {
             begin = now;
