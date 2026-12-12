@@ -14,6 +14,7 @@
 #include <util/Chars.h>
 #include <util/SPIDevice.hpp>
 #include <util/CVersion.h>
+#include <util/BitUtils.hpp>
 
 int main()
 {
@@ -62,6 +63,10 @@ int main()
     char32_t codepoint = utf8_decode("my text", &bytes_used); // returns 'm'
 
     SPIDevice spidev = SPIDevice(13, false);
+
+    constexpr size_t bits = 16;
+    uint_bits_t<bits> num;
+    static_assert(sizeof(num) == bits / 8);
 
     while (1)
     {
